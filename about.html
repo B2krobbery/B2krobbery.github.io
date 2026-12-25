@@ -281,6 +281,79 @@ a { color: inherit; text-decoration: none; }
     font-size: 12.5px;
     color: var(--text-muted);
 }
+
+/* Multiplayer Design Cursors + Box Drawing + Typing */
+.cursor-stage {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 900;
+    overflow: hidden;
+}
+
+.ghost-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+    will-change: transform, opacity;
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+    opacity: 0;
+}
+
+.ghost-cursor.active { opacity: 0.92; }
+
+.ghost-cursor svg {
+    width: 16px;
+    height: 16px;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.65));
+    flex-shrink: 0;
+}
+
+.cursor-tag {
+    margin-top: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 7px;
+    border-radius: 3px;
+    color: #0b0b0d;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+.draw-box {
+    clip-path: inset(0 100% 100% 0);
+    opacity: 0.25;
+    transition: clip-path 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+}
+
+.draw-box.is-dragging {
+    outline: 1px dashed var(--accent);
+    outline-offset: -1px;
+}
+
+.draw-box.box-drawn {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+}
+
+.is-typing::after {
+    content: "▌";
+    color: var(--accent);
+    margin-left: 2px;
+    animation: caret-blink 0.65s steps(2, start) infinite;
+}
+
+@keyframes caret-blink { to { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .cursor-stage { display: none; }
+    .draw-box { clip-path: none; opacity: 1; transition: none; }
+    .is-typing::after { display: none; }
+}
 </style>
 </head>
 
@@ -387,6 +460,114 @@ menuBtn.addEventListener("click", () => {
     menuBtn.setAttribute("aria-expanded", String(open));
     menuBtn.textContent = open ? "Close" : "Menu";
 });
+
+(function initAboutDirector() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const stage = document.createElement("div");
+    stage.className = "cursor-stage";
+    stage.setAttribute("aria-hidden", "true");
+    document.body.appendChild(stage);
+
+    const actors = [
+        { label: "visal.ui", color: "#ff4f22", start: [-80, -80] },
+        { label: "hypr.sys", color: "#38bdf8", start: [window.innerWidth + 80, -80] },
+        { label: "grid.bot", color: "#22c55e", start: [-80, window.innerHeight + 80] },
+        { label: "type.js",  color: "#facc15", start: [window.innerWidth + 80, window.innerHeight + 80] }
+    ];
+
+    const cursors = actors.map((a) => {
+        const el = document.createElement("div");
+        el.className = "ghost-cursor";
+        el.innerHTML = `<svg viewBox="0 0 18 18" fill="none"><path d="M2 2L15 7.5L9.2 9.8L7 15.5L2 2Z" fill="${a.color}" stroke="#111113" stroke-width="1.2"/></svg><span class="cursor-tag" style="background:${a.color}">${a.label}</span>`;
+        el.style.transform = `translate3d(${a.start[0]}px, ${a.start[1]}px, 0)`;
+        stage.appendChild(el);
+        return { el, actor: a };
+    });
+
+    function moveCursor(idx, x, y, stayActive = true) {
+        const c = cursors[idx % cursors.length];
+        c.el.classList.toggle("active", stayActive);
+        c.el.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`;
+    }
+
+    const boxTargets = document.querySelectorAll(".hero-head, .split-cell, .focus-card");
+    boxTargets.forEach((el) => el.classList.add("draw-box"));
+
+    function dragDrawBox(el, cIdx) {
+        const r = el.getBoundingClientRect();
+        if (r.top < -80 || r.top > window.innerHeight + 80) {
+            el.classList.add("box-drawn");
+            return;
+        }
+        const c = cursors[cIdx % cursors.length];
+        c.el.style.transition = "transform 0.25s ease, opacity 0.2s ease";
+        moveCursor(cIdx, r.left + 2, r.top + 2, true);
+        el.classList.add("is-dragging");
+
+        setTimeout(() => {
+            c.el.style.transition = "transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease";
+            el.classList.add("box-drawn");
+            moveCursor(cIdx, Math.min(window.innerWidth - 90, r.right - 8), r.bottom - 8, true);
+        }, 180);
+
+        setTimeout(() => {
+            el.classList.remove("is-dragging");
+            c.el.classList.remove("active");
+        }, 1150);
+    }
+
+    const boxObs = new IntersectionObserver((entries) => {
+        let idx = 0;
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            setTimeout(() => dragDrawBox(el, idx), idx * 160);
+            idx++;
+            boxObs.unobserve(el);
+        });
+    }, { threshold: 0.12 });
+    boxTargets.forEach((el) => boxObs.observe(el));
+
+    const typeTargets = document.querySelectorAll(".sec-eyebrow, .hero-title, .lead, .copy, .focus-title, .focus-desc");
+    typeTargets.forEach((el) => {
+        const text = el.textContent.trim();
+        if (!text) return;
+        el.dataset.fullText = text;
+        el.dataset.typed = "0";
+        el.textContent = "";
+    });
+
+    let typeCounter = 0;
+    const typeObs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            if (el.dataset.typed === "1") return;
+            el.dataset.typed = "1";
+            const full = el.dataset.fullText || "";
+            const speed = full.length > 60 ? 12 : 24;
+            let i = 0;
+            const cIdx = typeCounter++;
+            el.classList.add("is-typing");
+            const r = el.getBoundingClientRect();
+            if (r.top >= 0 && r.top < window.innerHeight) {
+                moveCursor(cIdx, Math.min(window.innerWidth - 110, r.left + 20), r.top + 6, true);
+            }
+            const timer = setInterval(() => {
+                i++;
+                el.textContent = full.slice(0, i);
+                if (i >= full.length) {
+                    clearInterval(timer);
+                    el.classList.remove("is-typing");
+                    setTimeout(() => cursors[cIdx % cursors.length].el.classList.remove("active"), 700);
+                }
+            }, speed);
+            typeObs.unobserve(el);
+        });
+    }, { threshold: 0.15 });
+    typeTargets.forEach((el) => typeObs.observe(el));
+})();
 </script>
 </body>
 </html>
