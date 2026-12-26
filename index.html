@@ -560,11 +560,28 @@ a { color: inherit; text-decoration: none; }
 }
 
 @media (max-width: 720px) {
-    .hero-wrap { height: auto; min-height: 100vh; }
-    .hero-card { position: relative; height: auto; min-height: 100vh; gap: 24px; }
-    .hero-card-top { grid-template-columns: 1fr; }
-    .hero-top-right { justify-self: start; }
-    .hero-facts { grid-template-columns: repeat(2, 1fr); }
+    .hero-wrap { height: 175vh; }
+    .hero-card {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        gap: 14px;
+        padding: 76px 20px 24px;
+    }
+    .hero-card-top { grid-template-columns: 1fr; gap: 14px; }
+    .hero-top-right { justify-self: start; gap: 12px; }
+    .hero-tags { font-size: 12px; gap: 2px; }
+    .hero-statement { font-size: 13px; }
+    .hero-facts { grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 10px 0; font-size: 11.5px; }
+    .hero-names { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .hero-avatar-inline { width: 40px; height: 40px; }
+    .hero-big { font-size: clamp(2.1rem, 9.5vw, 3.2rem); }
+    .hero-copy { text-align: left; font-size: 11.5px; }
+    .curve-top-white, .curve-top-dark, .curve-top-light {
+        border-top-left-radius: 50% 42px;
+        border-top-right-radius: 50% 42px;
+        margin-top: -42px;
+    }
 }
 
 .hero-avatar {
@@ -2195,7 +2212,7 @@ if (!reducedMotion && typeof Lenis !== "undefined" && typeof gsap !== "undefined
 
     lenis.on("scroll", ({ scroll }) => {
         ScrollTrigger.update();
-        if (scroll <= 2 && window.innerWidth >= 720) {
+        if (scroll <= 2) {
             gsap.set("#hero-card", { scale: 1, borderRadius: "0px" });
         }
     });
@@ -2217,21 +2234,19 @@ if (!reducedMotion && typeof Lenis !== "undefined" && typeof gsap !== "undefined
         });
     });
 
-    // Hero: Sticky Fullscreen White Card zooms down smoothly on scroll
-    if (window.innerWidth >= 720) {
-        gsap.to("#hero-card", {
-            scale: 0.58,
-            borderRadius: "24px",
-            ease: "none",
-            scrollTrigger: {
-                trigger: ".hero-wrap",
-                start: "top top",
-                end: "bottom bottom",
-                scrub: true,
-                invalidateOnRefresh: true
-            }
-        });
-    }
+    // Hero: Sticky Fullscreen White Card zooms down smoothly on scroll (Desktop & Mobile)
+    gsap.to("#hero-card", {
+        scale: window.innerWidth < 720 ? 0.62 : 0.58,
+        borderRadius: "24px",
+        ease: "none",
+        scrollTrigger: {
+            trigger: ".hero-wrap",
+            start: "top top",
+            end: "bottom bottom",
+            scrub: true,
+            invalidateOnRefresh: true
+        }
+    });
 
     // Background collage auto-scrolls continuously via CSS (.collage-track)
 
