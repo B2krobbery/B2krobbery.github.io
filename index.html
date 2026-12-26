@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Visal Vijay | UI/UX Designer, Frontend &amp; Systems Developer</title>
-<meta name="description" content="Portfolio of Visal Vijay (B2krobbery) — UI/UX Designer, Frontend Developer, and Linux Systems engineer.">
+<meta name="description" content="Portfolio of Visal Vijay (B2krobbery) | UI/UX Designer, Frontend Developer, and Linux Systems engineer.">
 
 <!-- Open Graph / Social Sharing -->
 <meta property="og:type" content="website">
@@ -64,6 +64,64 @@ a { color: inherit; text-decoration: none; }
 :focus-visible {
     outline: 2px solid #6366f1;
     outline-offset: 2px;
+}
+
+/* Preloader Curtain */
+.preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #0a0a0c;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: transform 0.85s cubic-bezier(0.77, 0, 0.175, 1);
+    will-change: transform;
+}
+
+.preloader.is-done {
+    transform: translateY(-100%);
+    pointer-events: none;
+}
+
+.preloader-name {
+    font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    text-align: center;
+}
+
+.pre-line {
+    display: block;
+    overflow: hidden;
+}
+
+.pre-char {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(105%);
+    animation: pre-char-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes pre-char-in {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.preloader-sub {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.45);
+    letter-spacing: 0.04em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .preloader { display: none; }
 }
 
 .container {
@@ -1126,27 +1184,95 @@ a { color: inherit; text-decoration: none; }
     .faq-grid { grid-template-columns: 1fr; }
 }
 
-/* Impact Dark 2x2 Metrics */
+/* Impact 4-Column 3D Hover-Flip Metrics */
+@media (min-width: 860px) {
+    .impact-pin-wrap {
+        height: 155vh;
+        position: relative;
+    }
+    .impact-sticky {
+        position: sticky;
+        top: 110px;
+    }
+}
+
 .impact-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
     margin-top: 32px;
 }
 
-.impact-card {
-    background: var(--dark-card);
-    border: 1px solid var(--line-dark);
+.flip-card {
+    perspective: 1100px;
+    min-height: 290px;
+    cursor: pointer;
+}
+
+.flip-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 290px;
+    transform-style: preserve-3d;
+    transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flip-card:hover .flip-inner,
+.flip-card.is-flipped .flip-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
     border-radius: var(--radius-lg);
-    padding: clamp(24px, 3vw, 36px);
+    padding: 26px 24px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    min-height: 200px;
+}
+
+.flip-front {
+    background: var(--dark-card);
+    border: 1px solid var(--line-dark);
+    color: #ffffff;
+}
+
+.flip-back {
+    background: #ffffff;
+    color: #0a0a0c;
+    transform: rotateY(180deg);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+
+.flip-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.step-dots {
+    display: inline-flex;
+    gap: 5px;
+}
+
+.step-dots span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.22);
+}
+
+.step-dots span.on {
+    background: #ffffff;
 }
 
 .impact-val {
-    font-size: clamp(2.8rem, 5vw, 4.4rem);
+    font-size: clamp(2.4rem, 3.6vw, 3.4rem);
     font-weight: 600;
     letter-spacing: -0.04em;
     line-height: 1;
@@ -1155,7 +1281,26 @@ a { color: inherit; text-decoration: none; }
 
 .impact-label {
     color: var(--dark-muted);
-    font-size: 14.5px;
+    font-size: 13.5px;
+    line-height: 1.5;
+}
+
+.flip-back-title {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.flip-back-quote {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: #374151;
+}
+
+.flip-back-foot {
+    font-size: 12px;
+    font-weight: 600;
+    color: #6b7280;
 }
 
 .quote-bar {
@@ -1177,7 +1322,11 @@ a { color: inherit; text-decoration: none; }
     object-fit: cover;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 980px) {
+    .impact-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 580px) {
     .impact-grid { grid-template-columns: 1fr; }
 }
 
@@ -1278,6 +1427,16 @@ textarea.input-pill {
 </head>
 
 <body>
+
+    <!-- PRELOADER CURTAIN -->
+    <div class="preloader" id="preloader" aria-hidden="true">
+        <div class="orb" style="margin-bottom: 6px;"></div>
+        <div class="preloader-name" id="preloader-name">
+            <span class="pre-line">Visal</span>
+            <span class="pre-line">Vijay</span>
+        </div>
+        <div class="preloader-sub">@B2krobbery</div>
+    </div>
 
     <!-- FLOATING HEADER -->
     <header class="site-header">
@@ -1385,7 +1544,7 @@ textarea.input-pill {
 
                 <div class="hero-top-right">
                     <p class="hero-statement">
-                        Designing fast, intentional web platforms and engineering Linux &amp; Wayland systems — from pixel to kernel.
+                        Designing fast, intentional web platforms and engineering Linux &amp; Wayland systems, from pixel to kernel.
                     </p>
                     <div class="hero-cta-row">
                         <a href="#contact" class="pill">Start a project</a>
@@ -1528,7 +1687,7 @@ textarea.input-pill {
                                 <span style="font-size: 18px;">↗</span>
                             </div>
                             <h3>Hyprland</h3>
-                            <p>C++ Wayland compositor contributions — pointer &amp; DnD safety, XWayland handling, DRM, and ecosystem fixes across aquamarine, hyprutils, and hyprlock.</p>
+                            <p>C++ Wayland compositor contributions: pointer &amp; DnD safety, XWayland handling, DRM, and ecosystem fixes across aquamarine, hyprutils, and hyprlock.</p>
                         </div>
                         <div class="os-tags">
                             <span class="os-tag">C++</span>
@@ -1544,7 +1703,7 @@ textarea.input-pill {
                                 <span style="font-size: 18px;">↗</span>
                             </div>
                             <h3>Waybar</h3>
-                            <p>Wayland status bar C++ &amp; GTK patches — resource-leak prevention, exception safety, and Hyprland workspace module refactoring.</p>
+                            <p>Wayland status bar C++ &amp; GTK patches: resource-leak prevention, exception safety, and Hyprland workspace module refactoring.</p>
                         </div>
                         <div class="os-tags">
                             <span class="os-tag">C++</span>
@@ -1586,7 +1745,7 @@ textarea.input-pill {
                         <div class="glass-inner">
                             <span class="eyebrow" style="color: rgba(255,255,255,0.75);">(Live collaboration)</span>
                             <div class="chat-bubble">Can we ship a fast, modern site for our brand?</div>
-                            <div class="chat-bubble me">Yes — let's design and launch it cleanly.</div>
+                            <div class="chat-bubble me">Yes, let's design and launch it cleanly.</div>
                             <div class="chat-bubble" style="font-size: 12px; opacity: 0.85;">Today · Kerala, India (IST)</div>
                         </div>
                     </div>
@@ -1720,7 +1879,7 @@ textarea.input-pill {
                         </button>
                         <div class="faq-ans" style="max-height: 160px;">
                             <div class="faq-ans-inner">
-                                I design and build modern responsive websites, UI/UX redesigns, and interactive frontend experiences—either independently or with the DaelonTech studio team.
+                                I design and build modern responsive websites, UI/UX redesigns, and interactive frontend experiences, either independently or with the DaelonTech studio team.
                             </div>
                         </div>
                     </div>
@@ -1772,36 +1931,112 @@ textarea.input-pill {
             <span class="eyebrow">08 / METRICS</span>
             <h2 class="sec-h2" style="margin-top: 8px; color: #fff;">Built to perform.<br>Backed by results.</h2>
 
-            <div class="impact-grid">
-                <div class="impact-card">
-                    <span class="eyebrow">(001 · Open Source)</span>
-                    <div>
-                        <div class="impact-val">45+</div>
-                        <div class="impact-label">Pull Requests across Hyprland, Waybar &amp; ecosystem</div>
+            <div class="impact-pin-wrap">
+                <div class="impact-sticky">
+                    <div class="impact-grid">
+                <div class="flip-card">
+                    <div class="flip-inner">
+                        <div class="flip-face flip-front">
+                            <div class="flip-top">
+                                <span class="eyebrow">(Open Source)</span>
+                                <span class="step-dots" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></span>
+                            </div>
+                            <div>
+                                <div class="impact-val">45+</div>
+                                <div class="impact-label">Pull Requests across Hyprland, Waybar &amp; ecosystem</div>
+                            </div>
+                        </div>
+                        <div class="flip-face flip-back">
+                            <div class="flip-top">
+                                <span class="eyebrow" style="color:#6b7280;">(001)</span>
+                                <span class="eyebrow" style="color:#6b7280;">Pull Shark ×2</span>
+                            </div>
+                            <div>
+                                <div class="flip-back-title">Upstream C++ &amp; Wayland</div>
+                                <p class="flip-back-quote">“Contributed memory-safety patches, DRM guards, and stability fixes across Hyprland, Waybar, aquamarine, and hyprutils.”</p>
+                            </div>
+                            <div class="flip-back-foot">Systems &amp; Open Source</div>
+                        </div>
                     </div>
                 </div>
 
-                <div class="impact-card">
-                    <span class="eyebrow">(002 · Consistency)</span>
-                    <div>
-                        <div class="impact-val">1.4k+</div>
-                        <div class="impact-label">Total GitHub commits shipped</div>
+                <div class="flip-card">
+                    <div class="flip-inner">
+                        <div class="flip-face flip-front">
+                            <div class="flip-top">
+                                <span class="eyebrow">(Consistency)</span>
+                                <span class="step-dots" aria-hidden="true"><span class="on"></span><span class="on"></span><span></span><span></span></span>
+                            </div>
+                            <div>
+                                <div class="impact-val">1.4k+</div>
+                                <div class="impact-label">Total GitHub commits shipped across production &amp; systems</div>
+                            </div>
+                        </div>
+                        <div class="flip-face flip-back">
+                            <div class="flip-top">
+                                <span class="eyebrow" style="color:#6b7280;">(002)</span>
+                                <span class="eyebrow" style="color:#6b7280;">Daily Shipping</span>
+                            </div>
+                            <div>
+                                <div class="flip-back-title">Full-Stack Execution</div>
+                                <p class="flip-back-quote">“Consistent commits across TypeScript, React, Python, C++, and Rust, shipping real websites and tooling.”</p>
+                            </div>
+                            <div class="flip-back-foot">Frontend &amp; Engineering</div>
+                        </div>
                     </div>
                 </div>
 
-                <div class="impact-card">
-                    <span class="eyebrow">(003 · Projects)</span>
-                    <div>
-                        <div class="impact-val">37</div>
-                        <div class="impact-label">Public repositories across Web, C++, Rust &amp; Python</div>
+                <div class="flip-card">
+                    <div class="flip-inner">
+                        <div class="flip-face flip-front">
+                            <div class="flip-top">
+                                <span class="eyebrow">(Repositories)</span>
+                                <span class="step-dots" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span></span></span>
+                            </div>
+                            <div>
+                                <div class="impact-val">37</div>
+                                <div class="impact-label">Public repositories across Web, C++, Rust &amp; Python</div>
+                            </div>
+                        </div>
+                        <div class="flip-face flip-back">
+                            <div class="flip-top">
+                                <span class="eyebrow" style="color:#6b7280;">(003)</span>
+                                <span class="eyebrow" style="color:#6b7280;">Multi-Stack</span>
+                            </div>
+                            <div>
+                                <div class="flip-back-title">Client &amp; Personal Builds</div>
+                                <p class="flip-back-quote">“From client portals like ICCK, CCTV AI, and Dubiq to Arch Linux dotfiles and custom Wayland helpers.”</p>
+                            </div>
+                            <div class="flip-back-foot">Web &amp; Linux Tooling</div>
+                        </div>
                     </div>
                 </div>
 
-                <div class="impact-card">
-                    <span class="eyebrow">(004 · Engineering)</span>
-                    <div>
-                        <div class="impact-val">2023–27</div>
-                        <div class="impact-label">B.Tech ELC Engineering</div>
+                <div class="flip-card">
+                    <div class="flip-inner">
+                        <div class="flip-face flip-front">
+                            <div class="flip-top">
+                                <span class="eyebrow">(Engineering)</span>
+                                <span class="step-dots" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span></span>
+                            </div>
+                            <div>
+                                <div class="impact-val">2023–27</div>
+                                <div class="impact-label">B.Tech ELC Engineering · Kerala, India</div>
+                            </div>
+                        </div>
+                        <div class="flip-face flip-back">
+                            <div class="flip-top">
+                                <span class="eyebrow" style="color:#6b7280;">(004)</span>
+                                <span class="eyebrow" style="color:#6b7280;">Hardware × Software</span>
+                            </div>
+                            <div>
+                                <div class="flip-back-title">B.Tech ELC + 3D Design</div>
+                                <p class="flip-back-quote">“Combining Electrical &amp; Computer Engineering foundations with UI/UX design, Linux systems, and Blender / Fusion 360.”</p>
+                            </div>
+                            <div class="flip-back-foot">Engineering &amp; Design</div>
+                        </div>
+                    </div>
+                </div>
                     </div>
                 </div>
             </div>
@@ -1811,7 +2046,7 @@ textarea.input-pill {
                 <div>
                     <span class="eyebrow">(How I work)</span>
                     <p style="font-size: 16px; color: #fff; margin-top: 4px;">
-                        “Always learning, building, and experimenting — whether it’s an interface pixel or a Wayland compositor patch.”
+                        “Always learning, building, and experimenting, whether it’s an interface pixel or a Wayland compositor patch.”
                     </p>
                 </div>
             </div>
@@ -1896,6 +2131,23 @@ textarea.input-pill {
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 
 <script>
+// Preloader Curtain Reveal (letter-by-letter animation -> slide up)
+const preloader = document.getElementById("preloader");
+const preName = document.getElementById("preloader-name");
+if (preloader && preName) {
+    let charIdx = 0;
+    preName.querySelectorAll(".pre-line").forEach((line) => {
+        const letters = line.textContent.trim().split("");
+        line.innerHTML = letters.map((ch) => {
+            const delay = (charIdx++ * 45) + 60;
+            return `<span class="pre-char" style="animation-delay:${delay}ms">${ch}</span>`;
+        }).join("");
+    });
+    window.addEventListener("DOMContentLoaded", () => {
+        setTimeout(() => preloader.classList.add("is-done"), 950);
+    });
+}
+
 // Mobile Menu Drawer
 const menuBtn = document.getElementById("menu-btn");
 const mobileDrawer = document.getElementById("mobile-drawer");
@@ -1910,6 +2162,11 @@ mobileDrawer.querySelectorAll("a").forEach((a) => {
         menuBtn.setAttribute("aria-expanded", "false");
         menuBtn.textContent = "≡";
     });
+});
+
+// Tap-to-flip support on touch devices for Metrics cards
+document.querySelectorAll(".flip-card").forEach((card) => {
+    card.addEventListener("click", () => card.classList.toggle("is-flipped"));
 });
 
 // FAQ Accordion
@@ -2031,6 +2288,26 @@ if (!reducedMotion && typeof Lenis !== "undefined" && typeof gsap !== "undefined
             }
         });
     });
+
+    // Staggered staircase scroll-in for 08 / METRICS 3D flip cards on PC (pinned until flat)
+    if (window.innerWidth >= 860) {
+        const offsets = [0, 180, 360, 540];
+        document.querySelectorAll(".impact-grid .flip-card").forEach((card, idx) => {
+            gsap.fromTo(card,
+                { y: offsets[idx] || 0 },
+                {
+                    y: 0,
+                    ease: "none",
+                    scrollTrigger: {
+                        trigger: ".impact-pin-wrap",
+                        start: "top 80%",
+                        end: "bottom bottom",
+                        scrub: true
+                    }
+                }
+            );
+        });
+    }
 }
 
 // Formspree Contact Form
