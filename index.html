@@ -357,9 +357,10 @@ a { color: inherit; text-decoration: none; }
 
 .mockup-img {
     width: 100%;
-    height: 220px;
-    object-fit: cover;
-    object-position: top center;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    object-fit: contain;
+    background: #0a0a0d;
     border-radius: 10px;
     display: block;
 }
@@ -401,38 +402,21 @@ a { color: inherit; text-decoration: none; }
     will-change: transform, border-radius;
 }
 
-.hero-cross-v {
-    position: absolute;
-    left: 50%;
-    top: 0;
-    bottom: 0;
-    width: 1px;
-    background: var(--line-light);
-    pointer-events: none;
-}
-
-.hero-cross-h {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 43%;
-    height: 1px;
-    background: var(--line-light);
-    pointer-events: none;
-}
-
-.hero-cross-avatar {
-    position: absolute;
-    left: 50%;
-    top: 43%;
-    width: 44px;
-    height: 44px;
+.hero-avatar-inline {
+    width: 64px;
+    height: 64px;
     border-radius: 50%;
     object-fit: cover;
-    border: 2px solid var(--white);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
-    transform: translate(-50%, -50%);
-    pointer-events: none;
+    border: 2px solid var(--light-card);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    flex-shrink: 0;
+}
+
+.hero-name-lockup {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
 }
 
 .hero-card-top {
@@ -523,7 +507,6 @@ a { color: inherit; text-decoration: none; }
     .hero-card-top { grid-template-columns: 1fr; }
     .hero-top-right { justify-self: start; }
     .hero-facts { grid-template-columns: repeat(2, 1fr); }
-    .hero-cross-v, .hero-cross-h, .hero-cross-avatar { display: none; }
 }
 
 .hero-avatar {
@@ -650,11 +633,11 @@ a { color: inherit; text-decoration: none; }
     .collab-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
-/* Full-Width Work Showcase Cards */
+/* Full-Width Work Showcase Cards (Sticky Stacking Deck) */
 .work-stack {
     display: flex;
     flex-direction: column;
-    gap: 28px;
+    gap: 48px;
 }
 
 .showcase-card {
@@ -669,7 +652,17 @@ a { color: inherit; text-decoration: none; }
     align-items: center;
     padding: clamp(26px, 4vw, 48px);
     gap: 32px;
+    box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.25);
     transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 861px) {
+    .showcase-card {
+        position: sticky;
+    }
+    .showcase-card:nth-child(1) { top: 88px; z-index: 1; }
+    .showcase-card:nth-child(2) { top: 108px; z-index: 2; }
+    .showcase-card:nth-child(3) { top: 128px; z-index: 3; }
 }
 
 .showcase-card:hover {
@@ -1381,10 +1374,6 @@ textarea.input-pill {
         </div>
 
         <div class="hero-card" id="hero-card">
-            <div class="hero-cross-v" aria-hidden="true"></div>
-            <div class="hero-cross-h" aria-hidden="true"></div>
-            <img class="hero-cross-avatar" src="https://github.com/B2krobbery.png" alt="Visal Vijay">
-
             <div class="hero-card-top">
                 <ul class="hero-tags">
                     <li>UI/UX Design</li>
@@ -1413,7 +1402,10 @@ textarea.input-pill {
             </div>
 
             <div class="hero-names">
-                <div class="hero-big">Visal Vijay</div>
+                <div class="hero-name-lockup">
+                    <img class="hero-avatar-inline" src="https://github.com/B2krobbery.png" alt="Visal Vijay">
+                    <div class="hero-big">Visal Vijay</div>
+                </div>
                 <div class="hero-copy">Kerala, IN<br>© 2026</div>
             </div>
         </div>
