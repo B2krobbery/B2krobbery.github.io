@@ -374,7 +374,7 @@ menuBtn.addEventListener("click", () => {
 });
 
 if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && typeof Lenis !== "undefined") {
-    const lenis = new Lenis({ duration: 1.35, smoothWheel: true, wheelMultiplier: 0.78 });
+    const lenis = new Lenis({ duration: 1.35, smoothWheel: true, wheelMultiplier: 0.78, syncTouch: true, syncTouchLerp: 0.075, touchMultiplier: 0.85 });
     function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
     requestAnimationFrame(raf);
 }
