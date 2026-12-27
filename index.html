@@ -2550,7 +2550,7 @@ textarea.input-pill {
             </div>
             <div class="zoom-curve-btm" id="zoom-curve-btm" aria-hidden="true">
                 <svg viewBox="0 0 1440 84" preserveAspectRatio="none" style="width:100%;height:100%;display:block;">
-                    <path d="M0,84 Q720,-84 1440,84 L1440,84 L0,84 Z" fill="#ffffff"/>
+                    <path d="M0,0 Q720,168 1440,0 L1440,84 L0,84 Z" fill="#ffffff"/>
                 </svg>
             </div>
         </section>
@@ -3488,6 +3488,8 @@ form.addEventListener("submit", async (e) => {
     let activeIdx = 0;
     let isDragging = false;
     let isWheeling = false;
+    let isSnapping = false;
+    let snapTimer = null;
     let startX = 0;
     let dragStartOffset = 0;
     let dragDistance = 0;
@@ -3535,18 +3537,30 @@ form.addEventListener("submit", async (e) => {
 
     let dragStartIdx = 0;
 
+    function clearSnapLock() {
+        isSnapping = false;
+        clearTimeout(snapTimer);
+    }
+
     function scrollToIndex(idx, fromIdx = activeIdx) {
         const wrapped = ((Math.round(idx) % N) + N) % N;
         const isWrap = Math.abs(wrapped - fromIdx) > 1;
         targetOffset = wrapped;
         needsRender = true;
+        clearSnapLock();
+        isSnapping = true;
         const trackTop = track.getBoundingClientRect().top + window.scrollY;
         const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
         const y = trackTop + (wrapped / (N - 1)) * scrollable;
         if (typeof lenis !== "undefined" && lenis && typeof lenis.scrollTo === "function") {
-            lenis.scrollTo(y, isWrap ? { immediate: true } : { duration: 0.65 });
+            lenis.scrollTo(y, isWrap
+                ? { immediate: true }
+                : { duration: 0.65, onComplete: clearSnapLock }
+            );
+            snapTimer = setTimeout(clearSnapLock, isWrap ? 60 : 700);
         } else {
             window.scrollTo({ top: y, behavior: isWrap ? "auto" : "smooth" });
+            snapTimer = setTimeout(clearSnapLock, isWrap ? 60 : 650);
         }
     }
 
@@ -3633,7 +3647,7 @@ form.addEventListener("submit", async (e) => {
             end: "bottom bottom",
             scrub: true,
             onUpdate: (self) => {
-                if (!isDragging && !isWheeling) {
+                if (!isDragging && !isWheeling && !isSnapping) {
                     targetOffset = self.progress * (N - 1);
                     needsRender = true;
                 }
@@ -3655,6 +3669,7 @@ form.addEventListener("submit", async (e) => {
     });
 
     canvas.addEventListener("pointerdown", (e) => {
+        clearSnapLock();
         isDragging = true;
         startX = e.clientX;
         lastX = e.clientX;
@@ -3714,7 +3729,11 @@ form.addEventListener("submit", async (e) => {
     let wheelTimer = null;
     let wheelStartIdx = 0;
     stage.addEventListener("wheel", (e) => {
-        if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 4) return;
+        if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 4) {
+            clearSnapLock();
+            return;
+        }
+        clearSnapLock();
         e.preventDefault();
         if (!isWheeling) wheelStartIdx = activeIdx;
         isWheeling = true;
