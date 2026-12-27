@@ -751,7 +751,7 @@ a { color: inherit; text-decoration: none; }
     position: relative;
     width: 100%;
     height: 290vh;
-    background: var(--white);
+    background: linear-gradient(to bottom, var(--white) 0%, var(--white) 32%, #070709 36%, #070709 100%);
     margin-top: 28px;
 }
 
@@ -760,7 +760,7 @@ a { color: inherit; text-decoration: none; }
     top: 0;
     width: 100%;
     height: 100vh;
-    height: 100svh;
+    height: 100dvh;
     background: #070709;
     overflow: hidden;
     color: #ffffff;
@@ -3533,9 +3533,11 @@ form.addEventListener("submit", async (e) => {
         });
     }
 
-    function scrollToIndex(idx) {
+    let dragStartIdx = 0;
+
+    function scrollToIndex(idx, fromIdx = activeIdx) {
         const wrapped = ((Math.round(idx) % N) + N) % N;
-        const isWrap = Math.abs(wrapped - activeIdx) > 1;
+        const isWrap = Math.abs(wrapped - fromIdx) > 1;
         targetOffset = wrapped;
         needsRender = true;
         const trackTop = track.getBoundingClientRect().top + window.scrollY;
@@ -3629,7 +3631,7 @@ form.addEventListener("submit", async (e) => {
             trigger: track,
             start: "top top",
             end: "bottom bottom",
-            scrub: 0.35,
+            scrub: true,
             onUpdate: (self) => {
                 if (!isDragging && !isWheeling) {
                     targetOffset = self.progress * (N - 1);
@@ -3657,6 +3659,7 @@ form.addEventListener("submit", async (e) => {
         startX = e.clientX;
         lastX = e.clientX;
         dragStartOffset = targetOffset;
+        dragStartIdx = activeIdx;
         dragDistance = 0;
         velocity = 0;
         canvas.classList.add("is-grabbing");
@@ -3694,11 +3697,12 @@ form.addEventListener("submit", async (e) => {
                 window.open(projects[activeIdx].url, "_blank", "noopener,noreferrer");
             }
         } else {
-            let snapped = ((Math.round(targetOffset - velocity * 0.015) % N) + N) % N;
-            if (snapped === activeIdx && dragDistance > 24) {
-                snapped = (activeIdx + (targetOffset > dragStartOffset ? 1 : -1) + N) % N;
+            const flick = Math.max(-0.45, Math.min(0.45, velocity * 0.012));
+            let snapped = ((Math.round(targetOffset - flick) % N) + N) % N;
+            if (snapped === dragStartIdx && dragDistance > 24) {
+                snapped = (dragStartIdx + (targetOffset > dragStartOffset ? 1 : -1) + N) % N;
             }
-            scrollToIndex(snapped);
+            scrollToIndex(snapped, dragStartIdx);
         }
         needsRender = true;
     }
@@ -3708,9 +3712,11 @@ form.addEventListener("submit", async (e) => {
 
     // Horizontal trackpad / Shift+wheel support without blocking vertical page scroll
     let wheelTimer = null;
+    let wheelStartIdx = 0;
     stage.addEventListener("wheel", (e) => {
         if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 4) return;
         e.preventDefault();
+        if (!isWheeling) wheelStartIdx = activeIdx;
         isWheeling = true;
         targetOffset += e.deltaX / 360;
         needsRender = true;
@@ -3718,7 +3724,7 @@ form.addEventListener("submit", async (e) => {
         wheelTimer = setTimeout(() => {
             isWheeling = false;
             const snapped = ((Math.round(targetOffset) % N) + N) % N;
-            scrollToIndex(snapped);
+            scrollToIndex(snapped, wheelStartIdx);
         }, 120);
     }, { passive: false });
 
