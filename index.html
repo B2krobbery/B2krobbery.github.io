@@ -988,7 +988,8 @@ a { color: inherit; text-decoration: none; }
 
 @media (max-width: 640px) {
     .folio-track {
-        height: 260vh;
+        height: 135vh;
+        height: 135dvh;
     }
     .folio-top {
         top: 76px;
@@ -3536,6 +3537,7 @@ form.addEventListener("submit", async (e) => {
     }
 
     let dragStartIdx = 0;
+    const isMobileView = () => window.innerWidth <= 640;
 
     function clearSnapLock() {
         isSnapping = false;
@@ -3544,9 +3546,10 @@ form.addEventListener("submit", async (e) => {
 
     function scrollToIndex(idx, fromIdx = activeIdx) {
         const wrapped = ((Math.round(idx) % N) + N) % N;
-        const isWrap = Math.abs(wrapped - fromIdx) > 1;
         targetOffset = wrapped;
         needsRender = true;
+        if (isMobileView()) return;
+        const isWrap = Math.abs(wrapped - fromIdx) > 1;
         clearSnapLock();
         isSnapping = true;
         const trackTop = track.getBoundingClientRect().top + window.scrollY;
@@ -3597,7 +3600,7 @@ form.addEventListener("submit", async (e) => {
                 ScrollTrigger.create({
                     trigger: el,
                     start: "top 15%",
-                    end: "bottom 92%",
+                    end: "bottom 25%",
                     onEnter: () => siteHeader.classList.add("is-hidden"),
                     onLeave: () => siteHeader.classList.remove("is-hidden"),
                     onEnterBack: () => siteHeader.classList.add("is-hidden"),
@@ -3647,7 +3650,7 @@ form.addEventListener("submit", async (e) => {
             end: "bottom bottom",
             scrub: true,
             onUpdate: (self) => {
-                if (!isDragging && !isWheeling && !isSnapping) {
+                if (!isMobileView() && !isDragging && !isWheeling && !isSnapping) {
                     targetOffset = self.progress * (N - 1);
                     needsRender = true;
                 }
