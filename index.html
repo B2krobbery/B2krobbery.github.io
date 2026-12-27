@@ -3751,15 +3751,25 @@ form.addEventListener("submit", async (e) => {
         const w = stage.clientWidth;
         const h = stage.clientHeight;
         if (!w || !h) return;
+        const isMobile = w <= 640;
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         renderer.setPixelRatio(dpr);
         renderer.setSize(w, h, false);
         camera.aspect = w / h;
+        camera.fov = isMobile ? 54 : 44;
         const fovRad = THREE.MathUtils.degToRad(camera.fov);
         const minCamZ = (CARD_W * 1.28) / (2 * Math.tan(fovRad / 2) * camera.aspect);
         camera.position.z = Math.max(5.35, minCamZ);
         camera.position.y = -0.22;
         camera.updateProjectionMatrix();
+        const cylR = isMobile ? 1.85 : CYL_R;
+        const halfW = isMobile ? HALF_W * 0.55 : HALF_W;
+        const depthFade = isMobile ? 0.24 : 0.16;
+        cards.forEach((c) => {
+            c.mat.uniforms.uCylR.value = cylR;
+            c.mat.uniforms.uHalfW.value = halfW;
+            c.mat.uniforms.uDepthFade.value = depthFade;
+        });
         needsRender = true;
     }
 
