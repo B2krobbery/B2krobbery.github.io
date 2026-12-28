@@ -15,10 +15,10 @@
 
 <link rel="icon" type="image/png" href="https://github.com/B2krobbery.png">
 
-<!-- Font: Inter -->
+<!-- Font: Inter, JetBrains Mono & Instrument Serif -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 <style>
 :root {
@@ -498,11 +498,11 @@ a { color: inherit; text-decoration: none; }
 
 .hero-top-right {
     justify-self: end;
-    max-width: 340px;
+    max-width: 440px;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 18px;
+    gap: 20px;
 }
 
 .hero-cta-row {
@@ -512,35 +512,93 @@ a { color: inherit; text-decoration: none; }
     flex-wrap: wrap;
 }
 
+.hero-cap-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: #71717a;
+    margin-bottom: 14px;
+}
+
+.hero-cap-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #22c55e;
+    flex-shrink: 0;
+}
+
 .hero-tags {
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    font-size: 13.5px;
-    font-weight: 500;
-    color: var(--ink);
+    gap: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    font-weight: 400;
+    color: #18181b;
+}
+
+.hero-idx {
+    color: #71717a;
+    margin-right: 6px;
 }
 
 .hero-statement {
-    font-size: 14px;
+    font-size: clamp(1.32rem, 2.2vw, 1.88rem);
     font-weight: 500;
-    line-height: 1.45;
+    line-height: 1.18;
+    letter-spacing: -0.03em;
     color: var(--ink);
 }
 
-.hero-facts {
+.hero-serif-em {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.08em;
+    letter-spacing: -0.01em;
+    color: #52525b;
+}
+
+.hero-schematic {
+    position: absolute;
+    inset: 0;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    place-items: center;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.55;
+}
+
+.hero-schematic svg {
+    width: min(520px, 68vw);
+    height: auto;
+}
+
+.hero-facts {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
     gap: 12px;
-    padding: 14px 0;
+    padding: 16px 0;
     border-top: 1px solid var(--line-light);
     border-bottom: 1px solid var(--line-light);
     position: relative;
     z-index: 2;
-    font-size: 12.5px;
-    font-weight: 500;
-    color: var(--ink-muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 400;
+    color: #52525b;
+}
+
+.hf-dot {
+    color: rgba(10, 10, 12, 0.22);
 }
 
 .hero-facts a:hover {
@@ -557,16 +615,19 @@ a { color: inherit; text-decoration: none; }
 }
 
 .hero-big {
-    font-size: clamp(3.4rem, 10.2vw, 8.8rem);
+    font-size: clamp(3.2rem, 8.2vw, 6.8rem);
     font-weight: 600;
-    line-height: 0.88;
-    letter-spacing: -0.055em;
+    line-height: 0.92;
+    letter-spacing: -0.05em;
 }
 
 .hero-copy {
-    font-size: 13px;
-    color: var(--ink-muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: #71717a;
     text-align: right;
+    white-space: nowrap;
+    padding-bottom: 6px;
 }
 
 @media (max-width: 720px) {
@@ -579,10 +640,13 @@ a { color: inherit; text-decoration: none; }
         padding: 76px 20px 24px;
     }
     .hero-card-top { grid-template-columns: 1fr; gap: 14px; }
-    .hero-top-right { justify-self: start; gap: 12px; }
-    .hero-tags { font-size: 12px; gap: 2px; }
-    .hero-statement { font-size: 13px; }
-    .hero-facts { grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 10px 0; font-size: 11.5px; }
+    .hero-top-right { justify-self: start; gap: 12px; max-width: 100%; }
+    .hero-cap-eyebrow { margin-bottom: 8px; font-size: 10px; }
+    .hero-tags { font-size: 11.5px; gap: 3px; }
+    .hero-statement { font-size: 1.25rem; }
+    .hero-facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 10px 0; font-size: 11px; }
+    .hf-dot { display: none; }
+    .hero-schematic svg { width: 85vw; }
     .hero-names { flex-direction: column; align-items: flex-start; gap: 6px; }
     .hero-avatar-inline { width: 40px; height: 40px; }
     .hero-big { font-size: clamp(2.1rem, 9.5vw, 3.2rem); }
@@ -2124,7 +2188,7 @@ textarea.input-pill {
     <!-- FLOATING HEADER -->
     <header class="site-header">
         <a href="#home" class="header-pill">
-            <span class="orb" aria-hidden="true"></span>
+            <img src="https://github.com/B2krobbery.png" alt="" style="width:24px;height:24px;border-radius:50%;object-fit:cover;flex-shrink:0;">
             <span>Visal</span>
         </a>
 
@@ -2216,31 +2280,74 @@ textarea.input-pill {
         </div>
 
         <div class="hero-card" id="hero-card">
+            <div class="hero-schematic" aria-hidden="true">
+                <svg viewBox="0 0 520 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g stroke="#0a0a0c" stroke-opacity="0.1" stroke-width="1">
+                        <!-- Grid crosshairs -->
+                        <line x1="260" y1="16" x2="260" y2="324"/>
+                        <line x1="32" y1="170" x2="488" y2="170"/>
+                        <rect x="130" y="64" width="260" height="212" rx="4" stroke-opacity="0.06"/>
+                        <rect x="172" y="96" width="176" height="148" rx="4" stroke-opacity="0.06"/>
+                        <!-- Central rounded chip -->
+                        <rect x="234" y="144" width="52" height="52" rx="10" stroke-opacity="0.16" stroke-width="1.2"/>
+                        <rect x="246" y="156" width="28" height="28" rx="5" stroke-opacity="0.1"/>
+                        <!-- Radiating circuit traces -->
+                        <polyline points="234,158 175,158 148,131 92,131"/>
+                        <polyline points="234,182 184,182 152,214 104,214"/>
+                        <polyline points="286,158 345,158 372,131 428,131"/>
+                        <polyline points="286,182 336,182 368,214 416,214"/>
+                        <polyline points="248,144 248,96 220,68 184,68"/>
+                        <polyline points="272,144 272,88 308,52 356,52"/>
+                        <polyline points="248,196 248,244 216,276 170,276"/>
+                        <polyline points="272,196 272,250 306,284 352,284"/>
+                        <!-- Micro nodes & pins -->
+                        <circle cx="92" cy="131" r="3.5" fill="#ffffff" stroke-opacity="0.18"/>
+                        <circle cx="104" cy="214" r="3.5" fill="#ffffff" stroke-opacity="0.18"/>
+                        <circle cx="428" cy="131" r="3.5" fill="#ffffff" stroke-opacity="0.18"/>
+                        <circle cx="416" cy="214" r="3.5" fill="#ffffff" stroke-opacity="0.18"/>
+                        <circle cx="184" cy="68" r="3" fill="#ffffff" stroke-opacity="0.16"/>
+                        <circle cx="356" cy="52" r="3" fill="#ffffff" stroke-opacity="0.16"/>
+                        <circle cx="170" cy="276" r="3" fill="#ffffff" stroke-opacity="0.16"/>
+                        <circle cx="352" cy="284" r="3" fill="#ffffff" stroke-opacity="0.16"/>
+                        <rect x="64" y="160" width="24" height="20" rx="2" stroke-opacity="0.11"/>
+                        <rect x="432" y="160" width="24" height="20" rx="2" stroke-opacity="0.11"/>
+                        <rect x="248" y="34" width="24" height="16" rx="2" stroke-opacity="0.11"/>
+                        <rect x="248" y="290" width="24" height="16" rx="2" stroke-opacity="0.11"/>
+                    </g>
+                </svg>
+            </div>
+
             <div class="hero-card-top">
-                <ul class="hero-tags">
-                    <li>UI/UX Design</li>
-                    <li>Frontend Development</li>
-                    <li>Arch Linux &amp; Hyprland</li>
-                    <li>Open-Source C++</li>
-                    <li>Systems Engineering</li>
-                </ul>
+                <div>
+                    <div class="hero-cap-eyebrow"><span class="hero-cap-dot" aria-hidden="true"></span>CAPABILITIES // 01-05</div>
+                    <ul class="hero-tags">
+                        <li><span class="hero-idx">[01]</span>UI/UX Design</li>
+                        <li><span class="hero-idx">[02]</span>Frontend Development</li>
+                        <li><span class="hero-idx">[03]</span>Arch Linux &amp; Hyprland</li>
+                        <li><span class="hero-idx">[04]</span>Open-Source C++</li>
+                        <li><span class="hero-idx">[05]</span>Systems Engineering</li>
+                    </ul>
+                </div>
 
                 <div class="hero-top-right">
                     <p class="hero-statement">
-                        Designing fast, intentional web platforms and engineering Linux &amp; Wayland systems, from pixel to kernel.
+                        Designing fast, intentional web platforms and engineering Linux &amp; Wayland systems, <em class="hero-serif-em">from pixel to kernel.</em>
                     </p>
                     <div class="hero-cta-row">
-                        <a href="#contact" class="pill">Start a project</a>
+                        <a href="#contact" class="pill">Start a project →</a>
                         <a href="#work" class="pill outline">View work ↓</a>
                     </div>
                 </div>
             </div>
 
             <div class="hero-facts">
-                <span>Arch Linux · Hyprland</span>
-                <span>45+ Open-Source PRs</span>
-                <span>1.4k+ GitHub Commits</span>
-                <a href="https://github.com/B2krobbery" target="_blank" rel="noopener noreferrer">@B2krobbery ↗</a>
+                <span>sys // arch linux · hyprland</span>
+                <span class="hf-dot" aria-hidden="true">·</span>
+                <span>45+ open-source prs</span>
+                <span class="hf-dot" aria-hidden="true">·</span>
+                <span>1.4k+ github commits</span>
+                <span class="hf-dot" aria-hidden="true">·</span>
+                <a href="https://github.com/B2krobbery" target="_blank" rel="noopener noreferrer">@b2krobbery ↗</a>
             </div>
 
             <div class="hero-names">
@@ -2248,7 +2355,7 @@ textarea.input-pill {
                     <img class="hero-avatar-inline" src="https://github.com/B2krobbery.png" alt="Visal Vijay">
                     <div class="hero-big">Visal Vijay</div>
                 </div>
-                <div class="hero-copy">Kerala, IN<br>© 2026</div>
+                <div class="hero-copy">Kerala, IN · © 2026</div>
             </div>
         </div>
     </section>
