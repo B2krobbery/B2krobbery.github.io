@@ -2050,23 +2050,82 @@ a { color: inherit; text-decoration: none; }
     color: #6b7280;
 }
 
-.quote-bar {
-    margin-top: 28px;
-    background: var(--dark-surface);
-    border: 1px solid var(--line-dark);
-    border-radius: var(--radius-lg);
-    padding: clamp(24px, 3vw, 36px);
-    display: flex;
-    align-items: center;
+.how-work-grid {
+    margin-top: 32px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 20px;
-    flex-wrap: wrap;
+    align-items: stretch;
 }
 
-.quote-bar img {
-    width: 60px;
-    height: 60px;
+.how-work-media {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--dark-surface);
+    border: 1px solid var(--line-dark);
+    min-height: 360px;
+}
+
+.how-work-img {
+    width: 100%;
+    height: 118%;
+    object-fit: cover;
+    display: block;
+    will-change: transform;
+}
+
+.how-work-card {
+    background: #141417;
+    border: 1px solid var(--line-dark);
+    border-radius: var(--radius-lg);
+    padding: clamp(28px, 3.6vw, 48px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 28px;
+}
+
+.how-work-quote {
+    font-size: clamp(1.22rem, 1.9vw, 1.62rem);
+    font-weight: 600;
+    line-height: 1.28;
+    letter-spacing: -0.025em;
+    color: #ffffff;
+    margin-top: 14px;
+}
+
+.how-work-author {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.how-work-author img {
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
     object-fit: cover;
+    flex-shrink: 0;
+}
+
+.how-work-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.how-work-role {
+    font-size: 12.5px;
+    color: var(--dark-muted);
+    margin-top: 2px;
+}
+
+@media (max-width: 860px) {
+    .how-work-grid { grid-template-columns: 1fr; }
+    .how-work-media { min-height: 0; height: 246px; }
 }
 
 @media (max-width: 980px) {
@@ -2886,13 +2945,24 @@ textarea.input-pill {
                 </div>
             </div>
 
-            <div class="quote-bar">
-                <img src="https://github.com/B2krobbery.png" alt="Visal Vijay">
-                <div>
-                    <span class="eyebrow">(How I work)</span>
-                    <p style="font-size: 16px; color: #fff; margin-top: 4px;">
-                        “Always learning, building, and experimenting, whether it’s an interface pixel or a Wayland compositor patch.”
-                    </p>
+            <div class="how-work-grid">
+                <div class="how-work-media">
+                    <img class="how-work-img" src="images/how-i-work.jpg" alt="Classical architectural engraving artwork" loading="lazy">
+                </div>
+                <div class="how-work-card">
+                    <div>
+                        <span class="eyebrow">(How I work)</span>
+                        <p class="how-work-quote">
+                            “I'm driven by curiosity and a desire to understand how things actually work, not just how they look. From designing web apps and integrating AI to Linux and open-source systems, I care about the details: building, testing, and refining until something is genuinely useful, reliable, and well-built.”
+                        </p>
+                    </div>
+                    <div class="how-work-author">
+                        <img src="https://github.com/B2krobbery.png" alt="Visal Vijay">
+                        <div>
+                            <div class="how-work-name">Visal Vijay</div>
+                            <div class="how-work-role">UI/UX Designer &amp; Systems Engineer</div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -3303,6 +3373,23 @@ if (!reducedMotion && typeof Lenis !== "undefined" && typeof gsap !== "undefined
                 }
             );
         });
+    }
+
+    const howWorkImg = document.querySelector(".how-work-img");
+    if (howWorkImg) {
+        gsap.fromTo(howWorkImg,
+            { yPercent: -8 },
+            {
+                yPercent: 4,
+                ease: "none",
+                scrollTrigger: {
+                    trigger: ".how-work-media",
+                    start: "top bottom",
+                    end: "bottom top",
+                    scrub: true
+                }
+            }
+        );
     }
 }
 
