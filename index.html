@@ -653,11 +653,7 @@ a { color: inherit; text-decoration: none; }
     .hero-avatar-inline { width: 40px; height: 40px; }
     .hero-big { font-size: clamp(2.1rem, 9.5vw, 3.2rem); }
     .hero-copy { text-align: left; font-size: 11.5px; }
-    .curve-top-white, .curve-top-dark, .curve-top-light {
-        border-top-left-radius: 50% 42px;
-        border-top-right-radius: 50% 42px;
-        margin-top: -42px;
-    }
+    .arc-cap { height: 46px; }
 }
 
 .hero-avatar {
@@ -705,37 +701,42 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* Curved Section Transitions (Full-Width Sweeping Arcs) */
+.arc-cap {
+    position: absolute;
+    bottom: calc(100% - 1px);
+    left: 0;
+    right: 0;
+    height: 84px;
+    pointer-events: none;
+    transform-origin: bottom center;
+    will-change: transform;
+}
+
 .curve-top-white {
     background: var(--white);
     color: var(--ink);
-    border-top-left-radius: 50% 90px;
-    border-top-right-radius: 50% 90px;
     position: relative;
     z-index: 6;
-    margin-top: -80px;
-    padding: clamp(76px, 8vw, 116px) 0 clamp(110px, 11vw, 140px);
+    margin-top: -2px;
+    padding: clamp(56px, 6vw, 88px) 0 clamp(110px, 11vw, 140px);
 }
 
 .curve-top-dark {
     background: var(--dark-bg);
     color: var(--dark-ink);
-    border-top-left-radius: 50% 90px;
-    border-top-right-radius: 50% 90px;
     position: relative;
     z-index: 7;
-    margin-top: -64px;
-    padding: clamp(80px, 9vw, 120px) 0 clamp(64px, 8vw, 110px);
+    margin-top: -2px;
+    padding: clamp(64px, 7vw, 96px) 0 clamp(64px, 8vw, 110px);
 }
 
 .curve-top-light {
     background: var(--white);
     color: var(--ink);
-    border-top-left-radius: 50% 90px;
-    border-top-right-radius: 50% 90px;
     position: relative;
     z-index: 8;
-    margin-top: -64px;
-    padding: clamp(80px, 9vw, 120px) 0 clamp(64px, 8vw, 110px);
+    margin-top: -2px;
+    padding: clamp(64px, 7vw, 96px) 0 clamp(64px, 8vw, 110px);
 }
 
 /* Concave White Bowl Divider (dips into dark section & flattens on scroll) */
@@ -2485,6 +2486,11 @@ textarea.input-pill {
 
     <!-- LIGHT SECTION 1: CLIENTS, WORK & WHAT I DO -->
     <section id="work" class="curve-top-white">
+        <div class="arc-cap" aria-hidden="true">
+            <svg viewBox="0 0 1440 84" preserveAspectRatio="none" style="width:100%;height:100%;display:block;">
+                <path d="M0,84 Q720,-84 1440,84 L1440,84 L0,84 Z" fill="#ffffff"/>
+            </svg>
+        </div>
         <div class="container">
 
             <div class="sec-row">
@@ -2666,6 +2672,11 @@ textarea.input-pill {
 
     <!-- DARK SECTION: PHILOSOPHY -->
     <section class="curve-top-dark dark" style="padding-bottom: 40px;">
+        <div class="arc-cap" aria-hidden="true">
+            <svg viewBox="0 0 1440 84" preserveAspectRatio="none" style="width:100%;height:100%;display:block;">
+                <path d="M0,84 Q720,-84 1440,84 L1440,84 L0,84 Z" fill="#0a0a0c"/>
+            </svg>
+        </div>
         <div class="container">
             <span class="eyebrow" style="display: block; margin-bottom: 24px;">04 / PHILOSOPHY</span>
 
@@ -2707,6 +2718,11 @@ textarea.input-pill {
 
     <!-- LIGHT SECTION 2: SERVICES, CAPABILITIES & FAQ -->
     <section id="services" class="curve-top-light">
+        <div class="arc-cap" aria-hidden="true">
+            <svg viewBox="0 0 1440 84" preserveAspectRatio="none" style="width:100%;height:100%;display:block;">
+                <path d="M0,84 Q720,-84 1440,84 L1440,84 L0,84 Z" fill="#ffffff"/>
+            </svg>
+        </div>
         <div class="container">
 
             <div class="sec-row">
@@ -3034,6 +3050,11 @@ textarea.input-pill {
 
     <!-- LIGHT SECTION 3: CONTACT -->
     <section id="contact" class="curve-top-light">
+        <div class="arc-cap" aria-hidden="true">
+            <svg viewBox="0 0 1440 84" preserveAspectRatio="none" style="width:100%;height:100%;display:block;">
+                <path d="M0,84 Q720,-84 1440,84 L1440,84 L0,84 Z" fill="#ffffff"/>
+            </svg>
+        </div>
         <div class="container">
             <div class="contact-box">
                 <div>
@@ -3253,13 +3274,12 @@ if (!reducedMotion && typeof Lenis !== "undefined" && typeof gsap !== "undefined
     // Background collage auto-scrolls continuously via CSS (.collage-track)
 
     // Flatten curved section tops into straight edges as they scroll up
-    document.querySelectorAll(".curve-top-white, .curve-top-dark, .curve-top-light").forEach((sec) => {
-        gsap.to(sec, {
-            borderTopLeftRadius: "0px 0px",
-            borderTopRightRadius: "0px 0px",
+    document.querySelectorAll(".arc-cap").forEach((cap) => {
+        gsap.to(cap, {
+            scaleY: 0,
             ease: "none",
             scrollTrigger: {
-                trigger: sec,
+                trigger: cap.parentElement,
                 start: "top 95%",
                 end: "top 25%",
                 scrub: true
